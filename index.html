@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinanceOrbit — Financing Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="FinanceOrbit home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Finance<span>Orbit</span></span>
+      </a>
+
+      <div class="secure-badge">
+        <span aria-hidden="true">✦</span>
+        Smart financing quotes
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <p class="eyebrow">MEMBERSHIP FINANCING</p>
+        <h1>Build a clear payment plan <em>in seconds.</em></h1>
+        <p class="hero-copy">
+          Create a tailored financing estimate, with every payment and fee
+          presented clearly.
+        </p>
+      </div>
+
+      <div class="hero-orbit" aria-hidden="true">
+        <span></span>
+        <i></i>
+      </div>
+    </section>
+
+    <form id="quote-form" class="calculator" novalidate>
+      <section class="panel details-panel" aria-label="Quote details">
+        <div class="panel-heading">
+          <span class="step">01</span>
+          <div>
+            <h2>Quote details</h2>
+            <p>Enter the membership and finance preferences.</p>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Sale information</legend>
+
+          <div class="field-grid">
+            <label class="field field-wide">
+              <span>Total membership amount <b>USD</b></span>
+              <div class="input-wrap currency">
+                <span>$</span>
+                <input id="total" type="number" min="0.01" step="0.01" placeholder="35,000" required>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Initial investment</span>
+              <select id="investmentPercent">
+                <option value="0.40" selected>40%</option>
+                <option value="0.10">10%</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Administration cost</span>
+              <select id="admin">
+                <option value="1920">$1,920</option>
+                <option value="2290">$2,290</option>
+                <option value="3039">$3,039</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Finco financing</legend>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Flight Absorber</span>
+              <select id="fly">
+                <option value="no" selected>Not included</option>
+                <option value="yes">Included</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Absorber value</span>
+              <select id="flyValue">
+                <option value="1980">$1,980</option>
+                <option value="1300">$1,300</option>
+                <option value="700">$700</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Absorber quantity</span>
+              <input id="flyQty" type="number" min="0" step="1" value="0">
+            </label>
+
+            <label class="field">
+              <span>Finco payments</span>
+              <select id="months">
+                <option value="4">4 months</option>
+                <option value="5">5 months</option>
+                <option value="6">6 months</option>
+                <option value="7">7 months</option>
+                <option value="8" selected>8 months</option>
+                <option value="9">9 months</option>
+                <option value="10">10 months</option>
+                <option value="11">11 months</option>
+                <option value="12">12 months</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Balance financing</legend>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Balance term</span>
+              <div class="input-wrap suffix">
+                <input id="balanceMonths" type="number" min="1" step="1" value="60" required>
+                <span>months</span>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Annual interest rate</span>
+              <div class="input-wrap suffix">
+                <input id="balanceRate" type="number" min="0" step="0.01" value="16.9" required>
+                <span>%</span>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Display currency</legend>
+
+          <label class="field">
+            <span>Show amounts in</span>
+            <select id="currency"></select>
+          </label>
+        </fieldset>
+
+        <p id="error" class="message error" role="alert"></p>
+        <p id="rate-status" class="message" aria-live="polite"></p>
+
+        <div class="actions">
+          <button class="primary-button" type="submit">
+            Generate quote <span aria-hidden="true">→</span>
+          </button>
+          <button class="reset-button" type="button" id="reset-btn">Reset</button>
+        </div>
+      </section>
+
+      <aside class="panel summary-panel" aria-live="polite">
+        <div class="panel-heading">
+          <span class="step">02</span>
+          <div>
+            <h2>Your estimate</h2>
+            <p>A simple view of the payment plan.</p>
+          </div>
+        </div>
+
+        <div id="output" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">$</div>
+          <h3>Your quote will appear here</h3>
+          <p>Add the membership information, then generate a personalized estimate.</p>
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
